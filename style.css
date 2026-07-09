@@ -1,0 +1,973 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Alethia Next";
+  src: url("assets/fonts/AlethiaNext-Light.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Soyuz Grotesk";
+  src: url("assets/fonts/SoyuzGroteskBold.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  line-height: 1.5;
+  background: #fff8fb;
+  overflow-x: hidden;
+  color: #264566;
+  font-family: "Alethia Next";
+  font-size: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Ефект ховеру для посилань у шапці та підвалі */
+a:hover {
+  color: #D9AB83;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* --- HEADER --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff8fb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Зробив тінь ніжнішою, 0.25 на білому фоні занадто брудно виглядало */
+  padding: 25px 100px;
+}
+
+.leftNav {
+  display: flex;
+  gap: 25px;
+}
+
+.rightNav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.headerSignUpButton {
+  color: #fff;
+  border-radius: 2px;
+  background: #264566;
+  padding: 10px 20px;
+}
+
+.headerSignUpButton:hover {
+  background: #D9AB83;
+  color: #1C344E;
+  transform: translateY(-2px);
+}
+
+/* --- HERO --- */
+.hero {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  align-items: center;
+  padding: 0px 100px;
+  background: #264566;
+  box-shadow: 0 4px 4px 0 rgba(38, 69, 102, 0.25) inset;
+  height: 88vh;
+  position: relative;
+}
+
+.heroSubTitleContainer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #FFF;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.heroTitle {
+  color: #FFF;
+  font-size: 72px;
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.heroDescription {
+  color: #FFF;
+  font-size: 24px;
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.heroListItem {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+
+.heroButton1:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(217, 171, 131, 0.4);
+}
+
+.heroButton2 {
+  border-radius: 2px;
+  border: 1px solid #E4E4E4;
+  padding: 15px 45px;
+  color: #E4E4E4;
+}
+
+.heroButton2:hover {
+  background: rgba(228, 228, 228, 0.1);
+  border-color: #D9AB83;
+  color: #D9AB83;
+  transform: translateY(-2px);
+}
+
+.heroUzori {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+/* --- ABOUT --- */
+.about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 100px; /* Збільшив вертикальні паддінги, щоб дати сайту дихати */
+}
+
+.aboutSubTitle {
+  color: #D9AB83;
+  font-size: 16px;
+}
+
+.aboutTitle {
+  color: #264566;
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  margin-top: 15px;
+}
+
+.aboutText, .aboutLead, .descriptionList {
+  color: #264566;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.descriptionList {
+  list-style: inside;
+  margin-top: 10px;
+}
+
+.aboutContent {
+  margin-left: 60px;
+  max-width: 675px;
+}
+
+.divider {
+  margin-top: 35px;
+  margin-bottom: 35px;
+  border: none;
+  background: rgba(38, 69, 102, 0.2);
+  height: 1px;
+}
+
+.about-features {
+  display: flex;
+  align-items: flex-start;
+  gap: 65px;
+}
+
+.featureTitle {
+  color: #264566;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.featureText {
+  color: #D9AB83;
+  font-family: "Soyuz Grotesk";
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  max-width: 230px;
+}
+
+/* --- TEAM --- */
+.team {
+  padding: 100px 100px;
+  background: #E4E4E4;
+}
+
+.teamHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+
+.teamSubTitle {
+  margin-left: 5px;
+}
+
+.teamTEXT {
+  color: #D9AB83;
+  font-size: 14px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.teamHeaderMainTitle {
+  color: #264566;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.teamHeaderDisc {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 405px;
+}
+
+.teamList {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px; /* Збільшив проміжок між картками */
+}
+
+.teamItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  border-radius: 2px;
+  background: #FFF;
+  padding-bottom: 30px;
+  width: 380px; /* Трохи оптимізував під стандарт десктопу */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.teamItem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(38, 69, 102, 0.1);
+}
+
+.teamIMG {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.teamTitle {
+  color: #264566;
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+.teamText {
+  color: #D9AB83;
+  font-family: "Soyuz Grotesk";
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.teamDescription {
+  color: #264566;
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+/* --- SERVICES --- */
+.services {
+  padding: 100px 100px;
+}
+
+.services-tabs {
+  display: flex;
+  gap: 40px;
+  border-bottom: 2px solid rgba(38, 69, 102, 0.2);
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  color: #264566;
+  font-size: 16px;
+  padding: 10px 10px 15px 10px;
+  position: relative;
+  opacity: 0.6;
+}
+
+.tab-btn:hover {
+  opacity: 1;
+}
+
+.tab-btn.active {
+  opacity: 1;
+  color: #D9AB83;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%; /* Тепер лінія автоматично підлаштовується під ширину тексту */
+  height: 2px;
+  background: #D9AB83;
+}
+
+.services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.service-card {
+  width: calc((100% - 20px) / 2); 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(38, 69, 102, 0.3);
+  padding: 25px 30px;
+  background: #FFF;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: #D9AB83;
+  box-shadow: 0 5px 15px rgba(38, 69, 102, 0.05);
+  transform: translateX(5px); /* Ефект легкого зсуву вбік при ховері */
+}
+
+.service-name {
+  color: #264566;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.service-duration {
+  color: #264566;
+  opacity: 0.6;
+  font-size: 13px;
+}
+
+.service-price {
+  color: #264566;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.services-action {
+  display: flex;
+  justify-content: center;
+}
+
+.services-btn {
+  background: #D9AB83;
+  color: #1C344E;
+  padding: 15px 52px;
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+.services-btn:hover {
+  background: #264566;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* --- PORTFOLIO --- */
+.portfolio {
+  padding: 100px 100px;
+  background: #E4E4E4;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 380px); /* Підігнав, щоб гарно вписувалось в контейнер */
+  justify-content: center; 
+  gap: 25px; 
+}
+
+.portfolio-item {
+  height: 440px;
+  background: #264566; 
+  border-radius: 2px; 
+  overflow: hidden; 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: all 0.4s ease;
+}
+
+.portfolio-item:hover {
+  transform: scale(1.02); /* Картка робіт ледь помітно збільшується */
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* --- REVIEWS --- */
+.reviews {
+  padding: 100px 100px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 30px; 
+  margin: 0 auto;
+}
+
+.review-card {
+  border-radius: 2px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-3px); /* Відгуки теж м'яко реагують на мишку */
+}
+
+.review-card:nth-child(1),
+.review-card:nth-child(4) {
+  background: #264566;
+  color: #FFF;
+}
+
+.review-card:nth-child(2),
+.review-card:nth-child(3) {
+  background: #E4E4E4;
+  color: #264566;
+}
+
+.review-text {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.review-author {
+  padding-top: 20px;
+}
+
+.review-card:nth-child(1) .review-author,
+.review-card:nth-child(4) .review-author {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.review-card:nth-child(2) .review-author,
+.review-card:nth-child(3) .review-author {
+  border-top: 1px solid rgba(38, 69, 102, 0.2);
+}
+
+.author-name {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.author-procedure {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+/* --- FOOTER --- */
+.footer {
+  background: #264566;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25) inset;
+  position: relative;
+  padding: 60px 100px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.uzori {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.footerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Виправлено помилку з одиницею "1}" */
+.footerNavItem {
+  color: rgba(228, 228, 228, 0.78);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footerText {
+  color: rgba(228, 228, 228, 0.78);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 450px;
+  margin-top: 20px;
+}
+
+.footerNavIte {
+  color: #FFF;
+  font-size: 16px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.footerA {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   ⚙️ СТИЛІ ДЛЯ Intersection Observer (Плавна поява при скролі)
+   ========================================================================== */
+
+/* Початковий стан: секції зміщені вниз на 40px і повністю прозорі */
+.anim-fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.215, 0.610, 0.355, 1), 
+              transform 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+/* Стан після того, як JS додав клас .visible */
+.anim-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   ⚙️ СТИЛІ ДЛЯ СТАРТОВОЇ АНІМАЦІЇ (При першому заході на сайт)
+   ========================================================================== */
+
+/* 1. Плавна поява шапки (проявляється зверху вниз) */
+.anim-load-header {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeDown 0.8s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+}
+
+/* 2. Поява контенту Hero ліворуч (випливає зліва направо) */
+.anim-load-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: fadeRight 1s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+  animation-delay: 0.3s; /* Почнеться трохи пізніше шапки */
+}
+
+/* 3. Поява Оксани праворуч (випливає справа наліво з легким збільшенням) */
+.anim-load-right {
+  opacity: 0;
+  transform: translateX(40px) scale(0.98);
+  animation: fadeLeft 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+  animation-delay: 0.5s; /* Запускається останньою для ефекту глибини */
+}
+
+/* --- Опис ключових кадрів анімацій (Keyframes) --- */
+
+@keyframes fadeDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+
+/* ==========================================================================
+   📱 АДАПТИВКА ДЛЯ СМАРТФОНІВ (Додавати в самий кінець файлу)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* Шапка */
+  .header {
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+  }
+  .leftNav, .rightNav {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  /* Hero-блок */
+  .hero {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 20px; /* Збільшений верхній відступ, щоб шапка не наїжджала */
+    gap: 40px;
+    text-align: center;
+  }
+  .heroListItem {
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .heroTitle {
+    font-size: 42px; /* Зменшуємо гігантський шрифт для телефонів */
+    line-height: 1.2;
+  }
+  .heroDescription {
+    font-size: 18px;
+  }
+  .heroOksanaImg {
+    width: 100%;
+    max-width: 350px;
+  }
+
+
+
+  .heroButton1 {
+  border-radius: 2px;
+  background: #D9AB83;
+    max-width: 600px;
+    width: 100%;
+  color: #1C344E;
+  padding: 20px 45px;
+}
+
+
+.heroButton2 {
+    border-radius: 2px;
+  border: 1px solid #E4E4E4;
+  max-width: 600px;
+  width: 100%;
+  padding: 20px 45px;
+  color: #E4E4E4;
+}
+
+
+
+  .heroUzori {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  /* Про мене */
+  .about {
+    flex-direction: column;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .aboutContent {
+    margin-left: 0;
+    margin-top: 40px;
+  }
+  .about > img {
+    width: 100%;
+    max-width: 350px;
+  }
+  .aboutSubTitle {
+    justify-content: center;
+  }
+  .about-features {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+  .featureText {
+    text-align: center;
+  }
+
+  /* Команда */
+  .team {
+    padding: 60px 20px;
+  }
+  .teamHeader {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+  }
+  .teamHeaderMainTitle {
+    font-size: 36px;
+  }
+  .teamItem {
+    width: 100%; /* Картки стають на всю ширину екрана */
+  }
+
+  /* Послуги */
+  .services {
+    padding: 60px 20px;
+  }
+  .services-tabs {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border-bottom: none; /* На мобільному суцільна лінія виглядає погано */
+  }
+  .tab-btn {
+    width: 100%;
+    border-bottom: 2px solid rgba(38, 69, 102, 0.2);
+  }
+  .tab-btn.active::after {
+    width: 100%;
+    left: 0;
+  }
+  .service-card {
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  /* Портфоліо */
+  .portfolio {
+    padding: 60px 20px;
+  }
+  .portfolio-grid {
+    grid-template-columns: 1fr; /* Робимо рівно одну колонку */
+  }
+  .portfolio-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 400 / 457; /* Зберігаємо пропорції фотографій з ПК версії */
+  }
+
+  /* Відгуки */
+  .reviews {
+    padding: 60px 20px;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr; /* Одна колонка */
+  }
+  .reviews-title {
+    font-size: 36px;
+    text-align: center;
+  }
+  .review-card {
+    padding: 30px 20px;
+  }
+
+  /* Підвал (Footer) */
+  .footer {
+    flex-direction: column;
+    padding: 60px 20px 80px; /* Знизу більше місця через візерунки */
+    gap: 40px;
+    text-align: center;
+  }
+  .footerLogo {
+    margin: 0 auto;
+  }
+  .footerText {
+    margin: 15px auto 0;
+  }
+  .footerA {
+    justify-content: center;
+  }
+  .uzori {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .heroOksanaImg {
+    display: none;}
+  .heroOksanaImgPhone {
+      width: 100%;
+    max-width: 350px;
+  display: block;
+}
+}
+
+
+
+@media (min-width: 768px) {
+.heroOksanaImgPhone {
+  display: none;
+}
+
+.heroButton1 {
+  border-radius: 2px;
+  background: #D9AB83;
+  padding: 15px 52px;
+  color: #1C344E;
+}
+}
+
+
+/* Базові стилі для мобільного меню (приховано на ПК) */
+.burger-btn, .mobile-menu {
+  display: none;
+}
+.menu-active {
+  overflow: hidden; /* Блокуємо скрол сторінки при відкритому меню */
+}
+
+/* ==========================================================================
+   📱 АДАПТИВКА ДЛЯ СМАРТФОНІВ
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  
+  /* --- ШАПКА --- */
+  .header {
+    flex-direction: row; /* Логотип зліва, бургер справа */
+    justify-content: space-between;
+    padding: 20px;
+    position: relative;
+    z-index: 1001; /* Шапка завжди поверх меню */
+  }
+  .menu-active .header {
+    box-shadow: none; /* Прибираємо тінь від шапки, коли меню на весь екран */
+  }
+  .leftNav, .rightNav {
+    display: none; /* Назавжди ховаємо десктопні лінки на телефоні */
+  }
+
+  /* --- БУРГЕР КНОПКА --- */
+  .burger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+  }
+  .burger-btn span {
+    width: 100%;
+    height: 2px;
+    background-color: #264566;
+    transition: all 0.3s ease;
+  }
+  
+  /* Анімація перетворення бургера в "Хрестик" */
+  .burger-btn.open span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .burger-btn.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger-btn.open span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* --- ФУЛСКРІН МЕНЮ --- */
+  .mobile-menu {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff8fb;
+    z-index: 1000; /* Меню знаходиться під шапкою, але над усім іншим сайтом */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* З'являється плавно без виїздів збоку */
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.3s ease;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* Список лінків по центру */
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+  }
+  .mobile-nav-list a {
+    font-size: 24px;
+    color: #264566;
+    font-weight: 400;
+  }
+  .mobile-nav-list .headerSignUpButton {
+    margin-top: 15px;
+    font-size: 18px;
+    padding: 15px 50px;
+  }
+
+  /* 
+    Тут залишається весь твій інший мобільний код для Hero, About, Team і т.д.
+    Який я тобі давав у минулому повідомленні (їх міняти не треба)
+  */
+  
+  .hero {  }
+
+
+  .headerLogoSvg {
+    max-width: 140px;
+  }
+
+  .header {
+  padding-top:25px ;
+padding-bottom: 25px
+
+
+;}
+}
