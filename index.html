@@ -3,43 +3,405 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Оксана Шерегі — Косметолог Ужгород</title>
+    
+    <!-- SEO-теги -->
+    <title>Оксана Шерегі — Професійний косметолог в Ужгороді</title>
+    <meta name="description" content="Дипломований косметолог з медичною освітою в Ужгороді. Естетична, апаратна та ін'єкційна косметологія. Безпечні технології омолодження та догляду за шкірою." />
+    <meta name="keywords" content="косметолог Ужгород, Оксана Шерегі, чистка обличчя, ін'єкційна косметологія, апаратна косметологія, догляд за шкірою Ужгород" />
+    <link rel="canonical" href="https://yourdomain.com/" />
+    
+    <!-- Open Graph для соцмереж -->
+    <meta property="og:title" content="Оксана Шерегі — Косметолог Ужгород" />
+    <meta property="og:description" content="Професійний медичний підхід до здоров'я та краси вашої шкіри." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/img/heroOksana.png" />
+    <meta property="og:locale" content="uk_UA" />
+
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header class="header anim-load-header">
-      <ul class="leftNav">
-        <li><a href="">ПРО МЕНЕ</a></li>
-        <li><a href="">ПОСЛУГИ</a></li>
-      </ul>
-      <a class="headerlogo" href="./index.html">
-        <img class="headerLogoSvg" src="./assets/img/headerLogo.svg" alt="Логотип Оксана Шерегі" />
-      </a>
-      <ul class="rightNav">
-        <li><a href="">ПОРТФОЛІО</a></li>
-        <li><a href="">ВІДГУКИ</a></li>
-        <li><button class="headerSignUpButton">ЗАПИСАТИСЬ</button></li>
-      </ul>
+<header class="header anim-load-header">
+  <ul class="leftNav">
+    <li><a href="#about">ПРО МЕНЕ</a></li>
+    <li><a href="#services">ПОСЛУГИ</a></li>
+  </ul>
 
-      <button class="burger-btn" id="burgerBtn">
-        <span></span>
+  <a class="headerlogo" href="./index.html">
+    <img class="headerLogoSvg" src="./assets/img/headerLogo.svg" alt="Логотип Оксана Шерегі" />
+  </a>
+  
+  <ul class="rightNav">
+    <li><a href="#portfolio">ПОРТФОЛІО</a></li>
+    <li><a href="#reviews">ВІДГУКИ</a></li>
+    <li><button class="headerSignUpButton">ЗАПИСАТИСЬ</button></li>
+  </ul>
+
+  <button class="burger-btn" id="burgerBtn" aria-label="Відкрити меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <!-- Додано окрему кнопку закриття всередину модалки -->
+      <button class="close-menu-btn" id="closeMenuBtn" aria-label="Закрити меню">
         <span></span>
         <span></span>
       </button>
-    </header>
 
-    <div class="mobile-menu" id="mobileMenu">
       <ul class="mobile-nav-list">
-        <li><a href="">ПРО МЕНЕ</a></li>
-        <li><a href="">ПОСЛУГИ</a></li>
-        <li><a href="">ПОРТФОЛІО</a></li>
-        <li><a href="">ВІДГУКИ</a></li>
+        <li><a href="#about">ПРО МЕНЕ</a></li>
+        <li><a href="#services">ПОСЛУГИ</a></li>
+        <li><a href="#portfolio">ПОРТФОЛІО</a></li>
+        <li><a href="#reviews">ВІДГУКИ</a></li>
         <li><button class="headerSignUpButton">ЗАПИСАТИСЬ</button></li>
       </ul>
     </div>
 
+    <main>
+      <section class="hero">
+        <img
+          class="heroOksanaImgPhone anim-load-right"
+          src="./assets/img/heroOksana.png"
+          alt="Косметолог Оксана Ужгород"
+        />
+        <ul class="heroList anim-load-left">
+          <li class="heroListItem">
+            <div class="heroSubTitleContainer">
+              <span>К О С М Е Т О Л О Г</span>
+              <span> — </span>
+              <span> У Ж Г О Р О Д</span>
+            </div>
+          </li>
+          <li class="heroListItem">
+            <h1 class="heroTitle">Краса, яка живе у деталях</h1>
+          </li>
+          <li class="heroListItem">
+            <p class="heroDescription">
+              Безпечні технології омолодження, що підкреслюють вашу унікальність.
+            </p>
+          </li>
+          <li class="heroListItem">
+
+            <a class="heroButton1">ЗАПИСАТИСЬ</a>
+              <a href="#services" class="heroButton2">ПОСЛУГИ</a>
+
+          </li>
+        </ul>
+        <img
+          class="heroOksanaImg anim-load-right"
+          src="./assets/img/heroOksana.png"
+          alt="Косметолог Оксана Ужгород"
+        />
+        <img src="./assets/img/heroUzori.svg" alt="Узори" class="heroUzori" />
+      </section>
+
+      <section id="about" class="about anim-fade">
+        <img src="./assets/img/aboutOksana.png" alt="Косметолог Оксана Ужгород" />
+        <div class="aboutContent">
+          <div class="aboutSubTitle">
+            <span>П Р О</span>
+            <span class="teamSubTitle">М Е Н Е</span>
+          </div>
+          <h2 class="aboutTitle">Оксана Шерегі</h2>
+          <p class="aboutText">
+            Мене звати Оксана Шерегі — дипломований косметолог із медичною
+            освітою. Я вірю, що справжня краса криється в деталях, тому підходжу
+            до здоров'я шкіри комплексно та індивідуально. Завдяки медичній базі
+            та постійному підвищенню кваліфікації, я підбираю тільки ті процедури,
+            які дійсно необхідні вашій шкірі, гарантуючи повну безпеку та помітний
+            результат.
+          </p>
+          <br /><br />
+          <p class="aboutLead">Мої головні напрямки роботи:</p>
+          <ul class="descriptionList">
+            <li>
+              Естетична косметологія — професійний догляд, очищення та відновлення
+              природного сяйва шкіри.
+            </li>
+            <br>
+            <li>
+              Апаратна косметологія — сучасні технології для швидкого та
+              ефективного вирішення естетичних завдань.
+            </li>
+            <br>
+            <li>
+              Ін'єкційне омолодження — делікатна корекція та збереження молодості
+              без хірургічного втручання.
+            </li>
+          </ul>
+
+          <hr class="divider" />
+          <div class="about-features">
+            <div class="feature-item">
+              <h3 class="featureTitle">Спеціалізація</h3>
+              <p class="featureText">
+                естетична, апаратна та ін'єкційна косметологія
+              </p>
+            </div>
+            <div class="feature-item">
+              <h3 class="featureTitle">Навчання</h3>
+              <p class="featureText">
+                медична освіта · профільні курси та сертифікації
+              </p>
+            </div>
+            <div class="feature-item">
+              <h3 class="featureTitle">Локація</h3>
+              <p class="featureText">вул. Собранецька, 90</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="team anim-fade">
+        <div class="teamHeader">
+          <div class="teamTitleWrap">
+            <div class="teamTEXT">
+              <span>К О М А Н Д А</span>
+              <span class="teamSubTitle">О К С А Н И</span>
+              <span class="teamSubTitle">Ш Е Р Е Г І</span>
+            </div>
+            <h2 class="teamHeaderMainTitle">Майстри догляду</h2>
+          </div>
+          <p class="teamHeaderDisc">
+            Кожен фахівець має медичную освіту та регулярно підвищує кваліфікацію
+            для безпеки вашої шкіри
+          </p>
+        </div>
+        <ul class="teamList">
+          <li class="teamItem">
+            <img class="teamIMG" src="./assets/img/teamOksana.png" alt="Косметолог Оксана Ужгород" />
+            <h3 class="teamTitle">Оксана Шерегі</h3>
+            <p class="teamText">Засновниця · Косметолог</p>
+            <p class="teamDescription">Естетична та апаратна косметологія</p>
+          </li>
+          <li class="teamItem">
+            <img class="teamIMG" src="./assets/img/teamOksana.png" alt="Косметолог Оксана Ужгород" />
+            <h3 class="teamTitle">Оксана Шерегі</h3>
+            <p class="teamText">Засновниця · Косметолог</p>
+            <p class="teamDescription">Естетична та апаратна косметологія</p>
+          </li>
+          <li class="teamItem">
+            <img class="teamIMG" src="./assets/img/teamOksana.png" alt="Косметолог Оксана Ужгород" />
+            <h3 class="teamTitle">Оксана Шерегі</h3>
+            <p class="teamText">Засновниця · Косметолог</p>
+            <p class="teamDescription">Естетична та апаратна косметологія</p>
+          </li>
+        </ul>
+      </section>
+
+<section id="services" class="services anim-fade">
+        <div class="teamHeader">
+          <div class="teamTitleWrap">
+            <div class="teamTEXT">
+              <span>Щ О</span>
+              <span class="teamSubTitle">Я</span>
+              <span class="teamSubTitle">П Р О П О Н У Ю</span>
+            </div>
+            <h2 class="teamHeaderMainTitle">Послуги</h2>
+          </div>
+          <p class="teamHeaderDisc">
+            Кожна процедура проводиться з використанням сертифікованих препаратів
+            і обладнання.
+          </p>
+        </div>
+
+        <div class="services-tabs">
+          <!-- Оновлено назви табів -->
+          <button class="tab-btn active">Ін'єкційна косметологія</button>
+          <button class="tab-btn">Апаратна косметологія</button>
+        </div>
+
+        <div class="services-grid">
+          <!-- Коректні дані послуг -->
+          <div class="service-card">
+            <div class="service-info">
+              <h3 class="service-name">Послуга</h3>
+              <span class="service-duration">30 хв</span>
+            </div>
+            <div class="service-price">ЦІНА</div>
+          </div>
+          <div class="service-card">
+            <div class="service-info">
+              <h3 class="service-name">Послуга</h3>
+              <span class="service-duration">30 хв</span>
+            </div>
+            <div class="service-price">ЦІНА</div>
+          </div>
+          <div class="service-card">
+            <div class="service-info">
+              <h3 class="service-name">Послуга</h3>
+              <span class="service-duration">30 хв</span>
+            </div>
+            <div class="service-price">ЦІНА</div>
+          </div>
+          <div class="service-card">
+            <div class="service-info">
+              <h3 class="service-name">Послуга</h3>
+              <span class="service-duration">30 хв</span>
+            </div>
+            <div class="service-price">ЦІНА</div>
+          </div>
+        </div>
+
+        <div class="services-action">
+          <button class="services-btn">ЗАПИСАТИСЬ</button>
+        </div>
+      </section>
+
+<section id="portfolio" class="portfolio anim-fade">
+        <div class="teamHeader">
+          <div class="teamTitleWrap">
+            <div class="teamTEXT">
+              <span>Р О Б О Т И</span>
+            </div>
+            <h2 class="teamHeaderMainTitle">Портфоліо</h2>
+          </div>
+        </div>
+
+        <!-- Оновлена структура під слайдер -->
+        <div class="portfolio-slider-container">
+          <ul class="portfolio-slider-track" id="portfolioTrack">
+            <li class="portfolio-slide"><img src="./assets/img/port1.jpg" alt="Результат процедури Оксани Шерегі" /></li>
+            <li class="portfolio-slide"><img src="./assets/img/port2.jpg" alt="Результат процедури Оксани Шерегі" /></li>
+            <li class="portfolio-slide"><img src="./assets/img/port3.jpg" alt="Результат процедури Оксани Шерегі" /></li>
+            <li class="portfolio-slide"><img src="./assets/img/port4.jpg" alt="Результат процедури Оксани Шерегі" /></li>
+            <li class="portfolio-slide"><img src="./assets/img/port5.jpg" alt="Результат процедури Оксани Шерегі" /></li>
+            <li class="portfolio-slide"><img src="./assets/img/port6.jpg" alt="Результат процедури Оксани Шерегі" /></li>
+          </ul>
+          
+          <!-- Кнопки керування (стрілки) -->
+          <div class="portfolio-arrows">
+            <button class="portfolio-arrow-btn prev" id="portPrevBtn" aria-label="Назад">
+              <svg width="48" height="16" viewBox="0 0 48 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M47 8H1M1 8L8 1M1 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="portfolio-arrow-btn next" id="portNextBtn" aria-label="Вперед">
+              <svg width="48" height="16" viewBox="0 0 48 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 8H47M47 8L40 1M47 8L40 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+<section id="reviews" class="reviews anim-fade">
+        <div class="teamHeader">
+          <div class="teamTitleWrap">
+            <div class="teamTEXT">
+              <span>В І Д Г У К И</span>
+            </div>
+            <h2 class="teamHeaderMainTitle">Що кажуть <br />клієнти</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <p class="review-text">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since 1966.
+            </p>
+            <div class="review-author">
+              <h4 class="author-name">Мирослав Куклишин</h4>
+              <p class="author-procedure">чистка лиця</p>
+            </div>
+          </div>
+          <div class="review-card">
+            <p class="review-text">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since 1966.
+            </p>
+            <div class="review-author">
+              <h4 class="author-name">Мирослав Куклишин</h4>
+              <p class="author-procedure">чистка лиця</p>
+            </div>
+          </div>
+          <div class="review-card">
+            <p class="review-text">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since 1966.
+            </p>
+            <div class="review-author">
+              <h4 class="author-name">Мирослав Куклишин</h4>
+              <p class="author-procedure">чистка лиця</p>
+            </div>
+          </div>
+          <div class="review-card">
+            <p class="review-text">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since 1966.
+            </p>
+            <div class="review-author">
+              <h4 class="author-name">Мирослав Куклишин</h4>
+              <p class="author-procedure">чистка лиця</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- НОВИЙ БЛОК З КНОПКАМИ -->
+        <div class="reviews-actions">
+          <button class="reviews-btn btn-dark">ЗАВАНТАЖИТИ ЩЕ</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <img class="footerLogo" src="./assets/img/footerLogo.svg" alt="Логотип студії" />
+        <p class="footerText">
+          Студія естетичної та ін'єкційної косметології. Професійний медичний
+          підхід до кожного клієнта.
+        </p>
+      </div>
+      <ul class="footerNav">
+        <li class="footerNavIte">НАВІГАЦІЯ</li>
+        <li class="footerNavItem"><a href="#about">ПРО МЕНЕ</a></li>
+        <li class="footerNavItem"><a href="#services">ПОСЛУГИ</a></li>
+        <li class="footerNavItem"><a href="#portfolio">ПОРТФОЛІО</a></li>
+        <li class="footerNavItem"><a href="#reviews">ВІДГУКИ</a></li>
+        <li class="footerNavItem"><a href="">ЗАПИСАТИСЬ</a></li>
+      </ul>
+
+            <ul class="footerNav">
+                      <li class="footerNavIte">ДОДАТКОВО</li>
+
+        <li class="footerNavItem">
+          <a href="./privacy.html" target="_blank">ПОЛІТИКА КОНФЕНДЕНЦІЙНОСТІ</a>
+        </li>
+        <li class="footerNavItem">
+          <a href="./oferta.html" target="_blank">ПУБЛІЧНА ОФЕТА</a>
+        </li>
+      </ul>
+      <ul class="footerNav">
+        <li class="footerNavIte">КОНТАКТИ</li>
+        <li class="footerNavItem">
+          <a class="footerA" href="tel:+380123456789">
+            <img src="./assets/img/phoneIcon.svg" alt="Телефон" /> +380 (12) 345 6789
+          </a>
+        </li>
+        <li class="footerNavItem">
+          <a class="footerA" href="mailto:sherehi.oksana@gmail.com">
+            <img src="./assets/img/emailIcon.svg" alt="Пошта" />
+            sherehi.oksana@gmail.com
+          </a>
+        </li>
+        <li class="footerNavItem">
+          <a class="footerA" href="https://instagram.com/oksana.sherehi" target="_blank" rel="noopener">
+            <img src="./assets/img/instIcon.svg" alt="Instagram" /> oksana.sherehi
+          </a>
+        </li>
+      </ul>
+      <img class="uzori" src="./assets/img/footerUzori.png" alt="Візерунок" />
+    </footer>
+
     <script>
-      // 1. Обсервер для анімації при скролі (твій попередній код)
+      // Обсервер для анімації при скролі
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -55,412 +417,52 @@
         observer.observe(section);
       });
 
-      // 2. Логіка для бургер-меню на весь екран
+      // Логіка для бургер-меню
       const burgerBtn = document.getElementById("burgerBtn");
+      const closeMenuBtn = document.getElementById("closeMenuBtn"); // Нова зміна
       const mobileMenu = document.getElementById("mobileMenu");
       const body = document.body;
 
-      // Відкрити / закрити меню
+      // Відкриття/Закриття через головний бургер
       burgerBtn.addEventListener("click", () => {
         burgerBtn.classList.toggle("open");
         mobileMenu.classList.toggle("open");
         body.classList.toggle("menu-active");
       });
 
-      // Закрити меню автоматично при кліку на будь-яке посилання
-      document
-        .querySelectorAll(".mobile-nav-list a, .mobile-nav-list button")
-        .forEach((link) => {
-          link.addEventListener("click", () => {
-            burgerBtn.classList.remove("open");
-            mobileMenu.classList.remove("open");
-            body.classList.remove("menu-active");
-          });
-        });
-    </script>
-
-    <section class="hero">
-      <img
-        class="heroOksanaImgPhone anim-load-right"
-        src="./assets/img/heroOksana.png"
-        alt="Косметолог Оксана Ужгород"
-      />
-      <ul class="heroList anim-load-left">
-        <li class="heroListItem">
-          <div class="heroSubTitleContainer">
-            <span>К О С М Е Т О Л О Г</span>
-            <span> — </span>
-            <span> У Ж Г О Р О Д</span>
-          </div>
-        </li>
-        <li class="heroListItem">
-          <h1 class="heroTitle">Краса, яка живе у деталях</h1>
-        </li>
-        <li class="heroListItem">
-          <p class="heroDescription">
-            Безпечні технології омолодження, що підкреслюють вашу унікальність.
-          </p>
-        </li>
-        <li class="heroListItem">
-          <button class="heroButton1">ЗАПИСАТИСЬ</button>
-          <button class="heroButton2">ПОСЛУГИ</button>
-        </li>
-      </ul>
-      <img
-        class="heroOksanaImg anim-load-right"
-        src="./assets/img/heroOksana.png"
-        alt="Косметолог Оксана Ужгород"
-      />
-      <img src="./assets/img/heroUzori.svg" alt="Узори" class="heroUzori" />
-    </section>
-    <!-- Додаємо клас .anim-fade для обсервера -->
-    <section class="about anim-fade">
-      <img src="./assets/img/aboutOksana.png" alt="Косметолог Оксана Ужгород" />
-      <div class="aboutContent">
-        <div class="aboutSubTitle">
-          <span>П Р О</span>
-          <span class="teamSubTitle">М Е Н Е</span>
-        </div>
-        <h2 class="aboutTitle">Оксана Шерегі</h2>
-        <p class="aboutText">
-          Мене звати Оксана Шерегі — дипломований косметолог із медичною
-          освітою. Я вірю, що справжня краса криється в деталях, тому підходжу
-          до здоров'я шкіри комплексно та індивідуально. Завдяки медичній базі
-          та постійному підвищенню кваліфікації, я підбираю тільки ті процедури,
-          які дійсно необхідні вашій шкірі, гарантуючи повну безпеку та помітний
-          результат.
-        </p>
-        <br />
-        <br />
-        <p class="aboutLead">Мої головні напрямки роботи:</p>
-        <ul class="descriptionList">
-          <li>
-            Естетична косметологія — професійний догляд, очищення та відновлення
-            природного сяйва шкіри.
-          </li>
-          <li>
-            Апаратна косметологія — сучасні технології для швидкого та
-            ефективного вирішення естетичних завдань.
-          </li>
-          <li>
-            Ін'єкційне омолодження — делікатна корекція та збереження молодості
-            без хірургічного втручання.
-          </li>
-        </ul>
-
-        <hr class="divider" />
-        <div class="about-features">
-          <div class="feature-item">
-            <h3 class="featureTitle">Спеціалізація</h3>
-            <p class="featureText">
-              естетична, апаратна та ін'єкційна косметологія
-            </p>
-          </div>
-          <div class="feature-item">
-            <h3 class="featureTitle">Навчання</h3>
-            <p class="featureText">
-              медична освіта · профільні курси та сертифікації
-            </p>
-          </div>
-          <div class="feature-item">
-            <h3 class="featureTitle">Локація</h3>
-            <p class="featureText">вул. Собранецька, 90</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="team anim-fade">
-      <div class="teamHeader">
-        <div class="teamTitleWrap">
-          <div class="teamTEXT">
-            <span>К О М А Н Д А</span>
-            <span class="teamSubTitle">О К С А Н И</span>
-            <span class="teamSubTitle">Ш Е Р Е Г І</span>
-          </div>
-          <h2 class="teamHeaderMainTitle">Майстри догляду</h2>
-        </div>
-        <p class="teamHeaderDisc">
-          Кожен фахівець має медичну освіту та регулярно підвищує кваліфікацію
-          для безпеки вашої шкіри
-        </p>
-      </div>
-      <ul class="teamList">
-        <li class="teamItem">
-          <img
-            class="teamIMG"
-            src="./assets/img/teamOksana.png"
-            alt="Косметолог Оксана Ужгород"
-          />
-          <h3 class="teamTitle">Оксана Шерегі</h3>
-          <p class="teamText">Засновниця · Косметолог</p>
-          <p class="teamDescription">Естетична та апаратна косметологія</p>
-        </li>
-        <li class="teamItem">
-          <img
-            class="teamIMG"
-            src="./assets/img/teamOksana.png"
-            alt="Косметолог Оксана Ужгород"
-          />
-          <h3 class="teamTitle">Оксана Шерегі</h3>
-          <p class="teamText">Засновниця · Косметолог</p>
-          <p class="teamDescription">Естетична та апаратна косметологія</p>
-        </li>
-        <li class="teamItem">
-          <img
-            class="teamIMG"
-            src="./assets/img/teamOksana.png"
-            alt="Косметолог Оксана Ужгород"
-          />
-          <h3 class="teamTitle">Оксана Шерегі</h3>
-          <p class="teamText">Засновниця · Косметолог</p>
-          <p class="teamDescription">Естетична та апаратна косметологія</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="services anim-fade">
-      <div class="teamHeader">
-        <div class="teamTitleWrap">
-          <div class="teamTEXT">
-            <span>Щ О</span>
-            <span class="teamSubTitle">Я</span>
-            <span class="teamSubTitle">П Р О П О Н У Ю</span>
-          </div>
-          <h2 class="teamHeaderMainTitle">Послуги</h2>
-        </div>
-        <p class="teamHeaderDisc">
-          Кожна процедура проводиться з використанням сертифікованих препаратів
-          і обладнання.
-        </p>
-      </div>
-
-      <div class="services-tabs">
-        <button class="tab-btn active">Ін'єкційна косметологія</button>
-        <button class="tab-btn">Апаратна косметологія</button>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-info">
-            <h3 class="service-name">Послуга</h3>
-            <span class="service-duration">30 хв</span>
-          </div>
-          <div class="service-price">ЦІНА</div>
-        </div>
-        <div class="service-card">
-          <div class="service-info">
-            <h3 class="service-name">Послуга</h3>
-            <span class="service-duration">30 хв</span>
-          </div>
-          <div class="service-price">ЦІНА</div>
-        </div>
-        <div class="service-card">
-          <div class="service-info">
-            <h3 class="service-name">Послуга</h3>
-            <span class="service-duration">30 хв</span>
-          </div>
-          <div class="service-price">ЦІНА</div>
-        </div>
-        <div class="service-card">
-          <div class="service-info">
-            <h3 class="service-name">Послуга</h3>
-            <span class="service-duration">30 хв</span>
-          </div>
-          <div class="service-price">ЦІНА</div>
-        </div>
-      </div>
-
-      <div class="services-action">
-        <button class="services-btn">ЗАПИСАТИСЬ</button>
-      </div>
-    </section>
-
-    <section class="portfolio anim-fade">
-      <div class="teamHeader">
-        <div class="teamTitleWrap">
-          <div class="teamTEXT">
-            <span>Р О Б О Т И</span>
-          </div>
-          <h2 class="teamHeaderMainTitle">Портфоліо</h2>
-        </div>
-      </div>
-
-      <ul class="portfolio-grid">
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port1.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port2.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port3.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port4.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port5.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port6.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port7.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port8.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-        <li class="portfolio-item">
-          <img
-            src="./assets/img/port9.jpg"
-            alt="Результат процедури Оксани Шерегі"
-          />
-        </li>
-      </ul>
-      <div style="margin-top: 50px" class="services-action">
-        <button class="services-btn">ЗАВАНТАЖИТИ ЩЕ</button>
-      </div>
-    </section>
-
-    <!-- Виправлено назву класу revievs -> reviews -->
-    <section class="reviews anim-fade">
-      <div class="teamHeader">
-        <div class="teamTitleWrap">
-          <div class="teamTEXT">
-            <span>В І Д Г У К И</span>
-          </div>
-          <h2 class="teamHeaderMainTitle">Що кажуть <br />клієнти</h2>
-        </div>
-      </div>
-
-      <div class="reviews-grid">
-        <div class="review-card">
-          <p class="review-text">
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since 1966.
-          </p>
-          <div class="review-author">
-            <h4 class="author-name">Мирослав Куклишин</h4>
-            <p class="author-procedure">чистка лиця</p>
-          </div>
-        </div>
-        <div class="review-card">
-          <p class="review-text">
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since 1966.
-          </p>
-          <div class="review-author">
-            <h4 class="author-name">Мирослав Куклишин</h4>
-            <p class="author-procedure">чистка лиця</p>
-          </div>
-        </div>
-        <div class="review-card">
-          <p class="review-text">
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since 1966.
-          </p>
-          <div class="review-author">
-            <h4 class="author-name">Мирослав Куклишин</h4>
-            <p class="author-procedure">чистка лиця</p>
-          </div>
-        </div>
-        <div class="review-card">
-          <p class="review-text">
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since 1966.
-          </p>
-          <div class="review-author">
-            <h4 class="author-name">Мирослав Куклишин</h4>
-            <p class="author-procedure">чистка лиця</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div>
-        <img class="footerLogo" src="./assets/img/footerLogo.svg" alt="Logo" />
-        <p class="footerText">
-          Студія естетичної та ін'єкційної косметології. Професійний медичний
-          підхід до кожного клієнта.
-        </p>
-      </div>
-      <ul class="footerNav">
-        <li class="footerNavIte">НАВІГАЦІЯ</li>
-        <li class="footerNavItem"><a href="">ПРО МЕНЕ</a></li>
-        <li class="footerNavItem"><a href="">ПОСЛУГИ</a></li>
-        <li class="footerNavItem"><a href="">ПОРТФОЛІО</a></li>
-        <li class="footerNavItem"><a href="">ВІДГУКИ</a></li>
-        <li class="footerNavItem"><a href="">ЗАПИСАТИСЬ</a></li>
-      </ul>
-      <ul class="footerNav">
-        <li class="footerNavIte">КОНТАКТИ</li>
-        <li class="footerNavItem">
-          <a class="footerA" href="tel:+380123456789">
-            <img src="./assets/img/phoneIcon.svg" alt="" /> +380 (12) 345 6789
-          </a>
-        </li>
-        <li class="footerNavItem">
-          <a class="footerA" href="mailto:sherehi.oksana@gmail.com">
-            <img src="./assets/img/emailIcon.svg" alt="" />
-            sherehi.oksana@gmail.com
-          </a>
-        </li>
-        <li class="footerNavItem">
-          <a
-            class="footerA"
-            href="https://instagram.com/oksana.sherehi"
-            target="_blank"
-          >
-            <img src="./assets/img/instIcon.svg" alt="" /> oksana.sherehi
-          </a>
-        </li>
-      </ul>
-      <img class="uzori" src="./assets/img/footerUzori.png" alt="Uzori" />
-    </footer>
-
-    <!-- СКРИПТ ДЛЯ КРАСИВОЇ ПОЯВИ БЛОКІВ ПРИ СКРОЛІ -->
-    <script>
-      const observer1 = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.15 }); // Блок почне проявлятися, коли з'явиться на 15%
-
-      document.querySelectorAll('.anim-fade').forEach(section => {
-        observer.observe(section);
+      // Закриття через окремий новий хрестик всередині модалки
+      closeMenuBtn.addEventListener("click", () => {
+        burgerBtn.classList.remove("open");
+        mobileMenu.classList.remove("open");
+        body.classList.remove("menu-active");
       });
+
+      // Закриття при кліку на лінки навігації
+      document.querySelectorAll(".mobile-nav-list a, .mobile-nav-list button").forEach((link) => {
+        link.addEventListener("click", () => {
+          burgerBtn.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          body.classList.remove("menu-active");
+        });
+      });
+
+
+      // Логіка слайдера для портфоліо
+      const track = document.getElementById('portfolioTrack');
+      const prevBtn = document.getElementById('portPrevBtn');
+      const nextBtn = document.getElementById('portNextBtn');
+
+      if (track && prevBtn && nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          // Зміщуємо скрол вправо на ширину одного слайда
+          track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+          // Зміщуємо скрол вліво на ширину одного слайда
+          track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+        });
+      }
     </script>
   </body>
 </html>
