@@ -65,7 +65,7 @@ button {
 }
 
 /* ==========================================================================
-   🧩 КОМПОНЕНТИ (HEADER, HERO, ABOUT, TEAM, SERVICES, PORTFOLIO, REVIEWS, FOOTER)
+   🧩 КОМПОНЕНТИ 
    ========================================================================== */
 
 /* --- HEADER --- */
@@ -104,6 +104,16 @@ button {
   background: #d9ab83;
   color: #1c344e;
   transform: translateY(-2px);
+}
+
+.burger-btn,
+.mobile-menu,
+.close-menu-btn {
+  display: none;
+}
+
+.menu-active {
+  overflow: hidden;
 }
 
 /* --- HERO --- */
@@ -146,6 +156,10 @@ button {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+.heroButton1 {
+  display: block;
 }
 
 .heroButton1:hover {
@@ -341,6 +355,9 @@ button {
   gap: 40px;
   border-bottom: 2px solid rgba(38, 69, 102, 0.2);
   margin-bottom: 40px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 5px;
 }
 
 .tab-btn {
@@ -386,6 +403,7 @@ button {
   padding: 25px 30px;
   background: #fff;
   transition: all 0.3s ease;
+  min-height: 100px;
 }
 
 .service-card:hover {
@@ -437,14 +455,20 @@ button {
   background: #e4e4e4;
 }
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 380px);
-  justify-content: center;
-  gap: 25px;
+.portfolio-slider-container {
+  width: 100%;
+  max-width: 1190px;
+  margin: 0 auto;
 }
 
-.portfolio-item {
+.portfolio-slider-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  justify-content: center;
+}
+
+.portfolio-slide {
   height: 440px;
   background: #264566;
   border-radius: 2px;
@@ -453,15 +477,19 @@ button {
   transition: all 0.4s ease;
 }
 
-.portfolio-item:hover {
+.portfolio-slide:hover {
   transform: scale(1.02);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
-.portfolio-item img {
+.portfolio-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.portfolio-arrows {
+  display: none;
 }
 
 /* --- REVIEWS --- */
@@ -534,6 +562,47 @@ button {
   opacity: 0.7;
 }
 
+.reviews-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.reviews-btn {
+  padding: 15px 45px;
+  font-size: 14px;
+  border-radius: 2px;
+  font-family: "Alethia Next", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.reviews-btn.btn-dark {
+  background: #264566;
+  color: #fff;
+  border: 1px solid #264566;
+}
+
+.reviews-btn.btn-dark:hover {
+  background: #d9ab83;
+  border-color: #d9ab83;
+  color: #1c344e;
+  transform: translateY(-2px);
+}
+
+.reviews-btn.btn-light {
+  background: transparent;
+  color: #264566;
+  border: 1px solid #264566;
+}
+
+.reviews-btn.btn-light:hover {
+  background: rgba(38, 69, 102, 0.05);
+  transform: translateY(-2px);
+}
+
 /* --- FOOTER --- */
 .footer {
   background: #264566;
@@ -583,6 +652,11 @@ button {
   gap: 10px;
 }
 
+/* Утиліти */
+.qert {
+  max-width: 1000px;
+}
+
 /* ==========================================================================
    ⚙️ АНІМАЦІЇ ТА ОБСЕРВЕРИ
    ========================================================================== */
@@ -625,14 +699,12 @@ button {
     transform: translateY(0);
   }
 }
-
 @keyframes fadeRight {
   to {
     opacity: 1;
     transform: translateX(0);
   }
 }
-
 @keyframes fadeLeft {
   to {
     opacity: 1;
@@ -643,16 +715,6 @@ button {
 /* ==========================================================================
    📱 АДАПТИВНІСТЬ (МЕДІА ЗАПИТИ)
    ========================================================================== */
-.burger-btn,
-.mobile-menu,
-.close-menu-btn {
-  display: none;
-}
-
-.menu-active {
-  overflow: hidden;
-}
-
 @media (min-width: 768px) {
   .heroOksanaImgPhone {
     display: none;
@@ -666,10 +728,7 @@ button {
 }
 
 @media (max-width: 768px) {
-
-.descriptionList {
-}
-
+  /* --- HEADER MOBILE --- */
   .menu-active .header {
     box-shadow: none;
   }
@@ -698,7 +757,6 @@ button {
     max-width: 130px;
   }
 
-  /* Бургер в хедері */
   .burger-btn {
     display: flex;
     flex-direction: column;
@@ -732,7 +790,6 @@ button {
     transform: translateY(-9px) rotate(-45deg);
   }
 
-  /* Кнопка-Хрестик всередині мобільної модалки */
   .close-menu-btn {
     display: flex;
     position: absolute;
@@ -758,12 +815,10 @@ button {
   .close-menu-btn span:nth-child(1) {
     transform: rotate(45deg);
   }
-
   .close-menu-btn span:nth-child(2) {
     transform: rotate(-45deg);
   }
 
-  /* Мобільне меню */
   .mobile-menu {
     display: flex;
     position: fixed;
@@ -772,7 +827,7 @@ button {
     width: 100%;
     height: 100vh;
     background: #fff8fb;
-    z-index: 1004; /* Трохи підняли, щоб перекривало весь хедер при відкритті */
+    z-index: 1004;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -805,6 +860,7 @@ button {
     padding: 15px 50px;
   }
 
+  /* --- HERO MOBILE --- */
   .hero {
     flex-direction: column;
     height: auto;
@@ -812,269 +868,155 @@ button {
     gap: 40px;
     text-align: center;
   }
-  
+
   .heroListItem {
     justify-content: center;
     flex-direction: column;
     gap: 15px;
   }
-  
+
   .heroTitle {
     font-size: 42px;
     line-height: 1.2;
   }
-  
+
   .heroDescription {
     font-size: 18px;
   }
-  
+
   .heroOksanaImg {
     display: none;
   }
-  
+
   .heroOksanaImgPhone {
     width: 100%;
     max-width: 350px;
     display: block;
+    pointer-events: none;
   }
 
   .heroButton1,
   .heroButton2 {
-display: flex;              /* Змінено з inline-flex на flex */
-  align-items: center;        
-  justify-content: center;    
-  border-radius: 2px;
-  max-width: 600px;
-  width: 100%;
-  padding: 20px 45px;
-  display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    max-width: 600px;
+    width: 100%;
+    padding: 20px 45px;
   }
-  
+
   .heroButton1 {
     background: #d9ab83;
     color: #1c344e;
   }
-  
+
   .heroButton2 {
     border: 1px solid #e4e4e4;
     color: #e4e4e4;
-    display: inline-block;
   }
 
   .heroUzori {
     width: 100%;
     object-fit: cover;
+    pointer-events: none;
   }
 
+  /* --- ABOUT MOBILE --- */
   .about {
     flex-direction: column;
     padding: 60px 20px;
     text-align: center;
   }
-  
+
   .aboutContent {
     margin-left: 0;
     margin-top: 40px;
   }
-  
+
   .about > img {
     width: 100%;
     max-width: 350px;
   }
-  
+
   .aboutSubTitle {
     justify-content: center;
   }
-  
+
   .about-features {
     gap: 30px;
   }
-  
+
   .featureText {
     text-align: center;
   }
 
+  /* --- TEAM MOBILE --- */
   .team {
     padding: 60px 20px;
   }
-  
+
   .teamHeader {
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 15px;
   }
-  
+
   .teamHeaderMainTitle {
     font-size: 36px;
   }
-  
+
   .teamItem {
     width: 100%;
   }
 
-/* --- SERVICES --- */
-.services {
-  padding: 100px;
-}
-
-/* Оновлено для табів */
-.services-tabs {
-  display: flex;
-  gap: 20px; /* Зменшити gap, щоб вміщалися краще */
-  border-bottom: 2px solid rgba(38, 69, 102, 0.2);
-  margin-bottom: 40px;
-  overflow-x: auto; /* Дозволити горизонтальну прокрутку, якщо не вміщаються */
-  -webkit-overflow-scrolling: touch; /* Для плавної прокрутки на iOS */
-  padding-bottom: 5px; /* Щоб не перекривало лінію */
-}
-
-/* ... інші стилі табів незмінні ... */
-
-/* Картка послуги - базова версія */
-.service-card {
-  width: calc((100% - 20px) / 2); /* 2 колонки на десктопі */
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid rgba(38, 69, 102, 0.3);
-  padding: 25px 30px;
-  background: #fff;
-  transition: all 0.3s ease;
-  min-height: 100px; /* Додати мінімальну висоту, щоб всі були однакові */
-}
-  
-  .tab-btn {
-    width: 100%;
-    border-bottom: 2px solid rgba(38, 69, 102, 0.2);
-  }
-  
-  .tab-btn.active::after {
-    width: 100%;
-    left: 0;
-  }
-  
-
-
-  .portfolio {
-    padding: 60px 20px;
-  }
-  
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .portfolio-item {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 400 / 457;
-  }
-
-  .reviews {
-    padding: 60px 20px;
-  }
-  
-  .reviews-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .review-card {
-    padding: 30px 20px;
-  }
-
-  .footer {
-    flex-direction: column;
-    padding: 60px 20px 80px;
-    gap: 40px;
-    text-align: center;
-  }
-  
-  .footerLogo {
-    margin: 0 auto;
-  }
-  
-  .footerText {
-    margin: 15px auto 0;
-  }
-  
-  .footerA {
-    justify-content: center;
-  }
-  
-  .uzori {
-    width: 100%;
-    object-fit: cover;
-  }
-}
-
-.qert  {
-  max-width: 1000px;
-}
-
-@media (max-width: 768px) {
-  /* ... твої інші стилі ... */
-
-  .heroUzori {
-    width: 100%;
-    object-fit: cover;
-    pointer-events: none; /* <--- ДОДАТИ ОЦЕ */
-  }
-
-  .heroOksanaImgPhone {
-    width: 100%;
-    max-width: 350px;
-    display: block;
-    pointer-events: none; /* <--- ДОДАТИ І СЮДИ ДЛЯ НАДІЙНОСТІ */
-  }
-
-
-
-  /* --- SERVICES (MOBILE) --- */
+  /* --- SERVICES MOBILE --- */
   .services {
     padding: 60px 20px;
   }
-  
+
   .services-tabs {
-    flex-direction: row; /* Примусово в один рядок */
+    flex-direction: row;
     align-items: center;
-    gap: 15px; /* Зменшити gap на мобільних */
+    gap: 15px;
     border-bottom: 2px solid rgba(38, 69, 102, 0.2);
     margin-bottom: 30px;
-    padding-bottom: 0px; /* Залежить від того, чи хочеш ти прокрутку */
+    padding-bottom: 0px;
     width: 100%;
-    justify-content: center; /* Центрувати таби */
+    justify-content: center;
   }
-  
+
   .tab-btn {
-    width: auto; /* Прибрати 100% ширини */
-    padding: 10px 5px 15px 5px; /* Трохи менші падінги */
-    font-size: 14px; /* Трохи менший шрифт */
-    flex-shrink: 0; /* Щоб таби не стискалися */
+    width: auto;
+    padding: 10px 5px 15px 5px;
+    font-size: 14px;
+    flex-shrink: 0;
   }
-  
+
   .tab-btn.active::after {
     width: 100%;
     left: 0;
   }
-  
+
   .service-card {
-    width: 100%; /* 1 колонка на мобільних */
-    flex-direction: row; /* Примусово горизонтальний ряд */
-    text-align: left; /* Текст зліва */
-    justify-content: space-between; /* Ім'я зліва, ціна справа */
+    width: 100%;
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
     align-items: center;
     padding: 20px 15px;
-    min-height: auto; /* Прибрати мін-висоту для компактності */
-    gap: 10px; /* Менший gap */
+    min-height: auto;
+    gap: 10px;
   }
 
   .service-name {
-    font-size: 16px; /* Трохи менший шрифт */
+    font-size: 16px;
   }
 
   .service-price {
-    font-size: 16px; /* Трохи менший шрифт */
-    white-space: nowrap; /* Щоб ціна не розривалася */
+    font-size: 16px;
+    white-space: nowrap;
   }
 
   .services-action {
@@ -1084,66 +1026,16 @@ display: flex;              /* Змінено з inline-flex на flex */
   }
 
   .services-btn {
-    width: 100%; /* Кнопка на всю ширину */
+    width: 100%;
     max-width: 600px;
     padding: 20px 45px;
   }
-}
 
-
-
-/* ==========================================================================
-   📸 PORTFOLIO SLIDER (DESKTOP DEFAULT)
-   ========================================================================== */
-.portfolio-slider-container {
-  width: 100%;
-  max-width: 1190px;
-  margin: 0 auto;
-}
-
-/* На десктопі трек працює як звичайна Grid-сітка */
-.portfolio-slider-track {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  justify-content: center;
-}
-
-.portfolio-slide {
-  height: 440px;
-  background: #264566;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: all 0.4s ease;
-}
-
-.portfolio-slide:hover {
-  transform: scale(1.02);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-}
-
-.portfolio-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* На десктопі стрілки нам не потрібні, ховаємо */
-.portfolio-arrows {
-  display: none;
-}
-
-
-/* ==========================================================================
-   📱 PORTFOLIO ADAPTIVE (MOBILE)
-   ========================================================================== */
-@media (max-width: 768px) {
+  /* --- PORTFOLIO MOBILE --- */
   .portfolio {
     padding: 60px 20px;
   }
 
-  /* Перетворюємо сітку на горизонтальну лінію з магнітним скролом */
   .portfolio-slider-track {
     display: flex;
     grid-template-columns: none;
@@ -1154,27 +1046,24 @@ display: flex;              /* Змінено з inline-flex на flex */
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Приховуємо стандартний скролбар, щоб було красиво */
   .portfolio-slider-track::-webkit-scrollbar {
     display: none;
   }
 
-  /* Кожен слайд займає 100% ширини контейнера і магнітиться при скролі */
   .portfolio-slide {
     flex: 0 0 100%;
     width: 100%;
     height: auto;
-    aspect-ratio: 400 / 457; /* Пропорції як на твому макеті */
+    aspect-ratio: 400 / 457;
     scroll-snap-align: start;
     border-radius: 0;
     box-shadow: none;
   }
-  
+
   .portfolio-slide:hover {
     transform: none;
   }
 
-  /* Стилізуємо блок зі стрілками */
   .portfolio-arrows {
     display: flex;
     gap: 15px;
@@ -1182,7 +1071,6 @@ display: flex;              /* Змінено з inline-flex на flex */
     width: 100%;
   }
 
-  /* Стрілки на всю ширину (по 50% кожна) */
   .portfolio-arrow-btn {
     flex: 1;
     display: flex;
@@ -1204,7 +1092,7 @@ display: flex;              /* Змінено з inline-flex на flex */
     height: 16px;
   }
 
-  /* --- REVIEWS ADAPTIVE (MOBILE) --- */
+  /* --- REVIEWS MOBILE --- */
   .reviews {
     padding: 60px 20px;
   }
@@ -1214,7 +1102,10 @@ display: flex;              /* Змінено з inline-flex на flex */
     gap: 20px;
   }
 
-  /* Скидаємо десктопне шахове чергування кольорів */
+  .review-card {
+    padding: 30px 20px;
+  }
+
   .review-card:nth-child(1),
   .review-card:nth-child(2),
   .review-card:nth-child(3),
@@ -1223,11 +1114,11 @@ display: flex;              /* Змінено з inline-flex на flex */
     color: inherit;
   }
 
-  /* Задаємо правильне лінійне чергування 1-3 темні, 2-4 світлі */
   .review-card:nth-child(odd) {
     background: #264566;
     color: #fff;
   }
+
   .review-card:nth-child(odd) .review-author {
     border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
@@ -1236,11 +1127,11 @@ display: flex;              /* Змінено з inline-flex на flex */
     background: #e4e4e4;
     color: #264566;
   }
+
   .review-card:nth-child(even) .review-author {
     border-top: 1px solid rgba(38, 69, 102, 0.2);
   }
 
-  /* Мобільна адаптація кнопки */
   .reviews-actions {
     display: flex;
     justify-content: center;
@@ -1249,53 +1140,34 @@ display: flex;              /* Змінено з inline-flex на flex */
   }
 
   .reviews-btn {
-    width: 100%; /* Кнопка розтягується на всю ширину екрана */
+    width: 100%;
     max-width: 600px;
     padding: 20px 0;
     text-align: center;
   }
-}
 
+  /* --- FOOTER MOBILE --- */
+  .footer {
+    flex-direction: column;
+    padding: 60px 20px 80px;
+    gap: 40px;
+    text-align: center;
+  }
 
+  .footerLogo {
+    margin: 0 auto;
+  }
 
-/* --- REVIEWS BUTTONS (DESKTOP) --- */
-.reviews-actions {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 50px;
-}
+  .footerText {
+    margin: 15px auto 0;
+  }
 
-.reviews-btn {
-  padding: 15px 45px;
-  font-size: 14px;
-  border-radius: 2px;
-  font-family: "Alethia Next", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-}
+  .footerA {
+    justify-content: center;
+  }
 
-.reviews-btn.btn-dark {
-  background: #264566;
-  color: #fff;
-  border: 1px solid #264566;
-}
-
-.reviews-btn.btn-dark:hover {
-  background: #d9ab83;
-  border-color: #d9ab83;
-  color: #1c344e;
-  transform: translateY(-2px);
-}
-
-.reviews-btn.btn-light {
-  background: transparent;
-  color: #264566;
-  border: 1px solid #264566;
-}
-
-.reviews-btn.btn-light:hover {
-  background: rgba(38, 69, 102, 0.05);
-  transform: translateY(-2px);
+  .uzori {
+    width: 100%;
+    object-fit: cover;
+  }
 }
