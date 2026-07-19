@@ -33,7 +33,7 @@
   <ul class="rightNav">
     <li><a href="#portfolio">ПОРТФОЛІО</a></li>
     <li><a href="#reviews">ВІДГУКИ</a></li>
-    <li><button class="headerSignUpButton">ЗАПИСАТИСЬ</button></li>
+    <li><a href="./booking.html" class="headerSignUpButton">ЗАПИСАТИСЬ</a></li>
   </ul>
 
   <button class="burger-btn" id="burgerBtn" aria-label="Відкрити меню">
@@ -55,7 +55,7 @@
         <li><a href="#services">ПОСЛУГИ</a></li>
         <li><a href="#portfolio">ПОРТФОЛІО</a></li>
         <li><a href="#reviews">ВІДГУКИ</a></li>
-        <li><button class="headerSignUpButton">ЗАПИСАТИСЬ</button></li>
+        <li><a href="./booking.html" class="headerSignUpButton">ЗАПИСАТИСЬ</a></li>
       </ul>
     </div>
 
@@ -84,7 +84,7 @@
           </li>
           <li class="heroListItem">
 
-            <a class="heroButton1">ЗАПИСАТИСЬ</a>
+            <a href="./booking.html" class="heroButton1">ЗАПИСАТИСЬ</a>
               <a href="#services" class="heroButton2">ПОСЛУГИ</a>
 
           </li>
@@ -169,27 +169,11 @@
             для безпеки вашої шкіри
           </p>
         </div>
-        <ul class="teamList">
-          <li class="teamItem">
-            <img class="teamIMG" src="./assets/img/teamOksana.png" alt="Косметолог Оксана Ужгород" />
-            <h3 class="teamTitle">Оксана Шерегі</h3>
-            <p class="teamText">Засновниця · Косметолог</p>
-            <p class="teamDescription">Естетична та апаратна косметологія</p>
-          </li>
-          <li class="teamItem">
-            <img class="teamIMG" src="./assets/img/teamOksana.png" alt="Косметолог Оксана Ужгород" />
-            <h3 class="teamTitle">Оксана Шерегі</h3>
-            <p class="teamText">Засновниця · Косметолог</p>
-            <p class="teamDescription">Естетична та апаратна косметологія</p>
-          </li>
-          <li class="teamItem">
-            <img class="teamIMG" src="./assets/img/teamOksana.png" alt="Косметолог Оксана Ужгород" />
-            <h3 class="teamTitle">Оксана Шерегі</h3>
-            <p class="teamText">Засновниця · Косметолог</p>
-            <p class="teamDescription">Естетична та апаратна косметологія</p>
-          </li>
-        </ul>
+        <ul class="teamList" id="team-list-container">
+  <!-- Сюди скрипт вставить динамічні li -->
+      </ul>
       </section>
+      <script src="./script.js"></script>
 
 <section id="services" class="services anim-fade">
         <div class="teamHeader">
@@ -246,7 +230,7 @@
         </div>
 
         <div class="services-action">
-          <button class="services-btn">ЗАПИСАТИСЬ</button>
+          <a href="./booking.html" class="services-btn">ЗАПИСАТИСЬ</a>
         </div>
       </section>
 
@@ -288,67 +272,23 @@
       </section>
 
 <section id="reviews" class="reviews anim-fade">
-        <div class="teamHeader">
-          <div class="teamTitleWrap">
-            <div class="teamTEXT">
-              <span>В І Д Г У К И</span>
-            </div>
-            <h2 class="teamHeaderMainTitle">Що кажуть <br />клієнти</h2>
-          </div>
-        </div>
+  <div class="teamHeader">
+    <div class="teamTitleWrap">
+      <div class="teamTEXT">
+        <span>В І Д Г У К И</span>
+      </div>
+      <h2 class="teamHeaderMainTitle">Що кажуть <br />клієнти</h2>
+    </div>
+  </div>
 
-        <div class="reviews-grid">
-          <div class="review-card">
-            <p class="review-text">
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since 1966.
-            </p>
-            <div class="review-author">
-              <h4 class="author-name">Мирослав Куклишин</h4>
-              <p class="author-procedure">чистка лиця</p>
-            </div>
-          </div>
-          <div class="review-card">
-            <p class="review-text">
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since 1966.
-            </p>
-            <div class="review-author">
-              <h4 class="author-name">Мирослав Куклишин</h4>
-              <p class="author-procedure">чистка лиця</p>
-            </div>
-          </div>
-          <div class="review-card">
-            <p class="review-text">
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since 1966.
-            </p>
-            <div class="review-author">
-              <h4 class="author-name">Мирослав Куклишин</h4>
-              <p class="author-procedure">чистка лиця</p>
-            </div>
-          </div>
-          <div class="review-card">
-            <p class="review-text">
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since 1966.
-            </p>
-            <div class="review-author">
-              <h4 class="author-name">Мирослав Куклишин</h4>
-              <p class="author-procedure">чистка лиця</p>
-            </div>
-          </div>
-        </div>
+  <!-- Очистили від статичних карток, дали ID -->
+  <div class="reviews-grid" id="reviews-container"></div>
 
-        <!-- НОВИЙ БЛОК З КНОПКАМИ -->
-        <div class="reviews-actions">
-          <button class="reviews-btn btn-dark">ЗАВАНТАЖИТИ ЩЕ</button>
-        </div>
-      </section>
+  <div class="reviews-actions">
+    <!-- Додали ID для кнопки -->
+    <button class="reviews-btn btn-dark" id="load-more-reviews">ЗАВАНТАЖИТИ ЩЕ</button>
+  </div>
+</section>
     </main>
 
     <footer class="footer">
@@ -365,7 +305,7 @@
         <li class="footerNavItem"><a href="#services">ПОСЛУГИ</a></li>
         <li class="footerNavItem"><a href="#portfolio">ПОРТФОЛІО</a></li>
         <li class="footerNavItem"><a href="#reviews">ВІДГУКИ</a></li>
-        <li class="footerNavItem"><a href="">ЗАПИСАТИСЬ</a></li>
+        <li class="footerNavItem"><a href="./booking.html">ЗАПИСАТИСЬ</a></li>
       </ul>
 
             <ul class="footerNav">

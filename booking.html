@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Онлайн-запис — Оксана Шерегі</title>
+    
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./booking.css" />
+  </head>
+  <body class="booking-page">
+    
+    <div class="booking-widget">
+      
+      <!-- ШАПКА -->
+      <div class="booking-header">
+        <a href="#" class="back-btn" id="btn-back" aria-label="Повернутися">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="booking-title-info">
+          <h1 class="booking-main-title" id="widget-title">Оксана Шерегі | Косметолог</h1>
+          <p class="booking-address" id="widget-subtitle">вул. Собранецька, 90, Ужгород</p>
+        </div>
+      </div>
+
+      <!-- ЕКРАН 1: ГОЛОВНЕ МЕНЮ -->
+      <div class="booking-body" id="screen-menu">
+        <button class="booking-option" id="btn-select-services">
+          <div class="booking-option-content">
+            <div class="booking-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="booking-option-text">Вибір послуг</span>
+          </div>
+          <div class="booking-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+
+        <button class="booking-option" id="btn-select-time">
+          <div class="booking-option-content">
+            <div class="booking-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="booking-option-text">Вибір дати та часу</span>
+          </div>
+          <div class="booking-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+
+      <!-- ЕКРАН 2: ВИБІР ПОСЛУГ -->
+<!-- ЕКРАН 2: ВИБІР ПОСЛУГ -->
+      <div class="booking-body hidden" id="screen-services">
+        
+        <!-- Таби у стилі основної сторінки -->
+        <div class="services-tabs widget-tabs">
+          <button class="tab-btn active">Ін'єкційна косметологія</button>
+          <button class="tab-btn">Апаратна косметологія</button>
+        </div>
+
+        <div class="widget-services-grid">
+          
+          <!-- Картка послуги 1 -->
+          <label class="widget-service-card">
+            <div class="service-info">
+              <h3 class="service-name">Контурна пластика губ</h3>
+              <span class="service-duration">1 год</span>
+            </div>
+            <div class="widget-service-right">
+              <div class="service-price">3 500 ₴</div>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="checkmark"></span>
+              </div>
+            </div>
+          </label>
+
+          <!-- Картка послуги 2 -->
+          <label class="widget-service-card">
+            <div class="service-info">
+              <h3 class="service-name">Ботулінотерапія (лоб)</h3>
+              <span class="service-duration">30 хв</span>
+            </div>
+            <div class="widget-service-right">
+              <div class="service-price">1 800 ₴</div>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="checkmark"></span>
+              </div>
+            </div>
+          </label>
+
+          <!-- Картка послуги 3 -->
+          <label class="widget-service-card">
+            <div class="service-info">
+              <h3 class="service-name">Біоревіталізація</h3>
+              <span class="service-duration">45 хв</span>
+            </div>
+            <div class="widget-service-right">
+              <div class="service-price">2 200 ₴</div>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="checkmark"></span>
+              </div>
+            </div>
+          </label>
+
+        </div>
+
+        <button class="services-btn widget-bottom-btn" id="btn-confirm-services">ПІДТВЕРДИТИ ВИБІР</button>
+      </div>
+
+      <!-- ЕКРАН 3: ВИБІР ЧАСУ ТА ДАТИ -->
+      <div class="booking-body hidden" id="screen-time">
+        
+        <!-- Календар (спрощена імітація) -->
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <span class="calendar-month">Липень</span>
+            <div class="calendar-arrows">
+              <button>&lt;</button>
+              <button>&gt;</button>
+            </div>
+          </div>
+          <div class="calendar-grid">
+            <span class="day-name">Пн</span><span class="day-name">Вт</span><span class="day-name">Ср</span><span class="day-name">Чт</span><span class="day-name">Пт</span><span class="day-name">Сб</span><span class="day-name">Нд</span>
+            <span class="day disabled">29</span><span class="day disabled">30</span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span>
+            <span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span>
+            <span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day active">19</span>
+            <span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span>
+          </div>
+          <button class="services-btn widget-bottom-btn" id="btn-confirm-time">ПІДТВЕРДИТИ ЧАС</button>
+        </div>
+
+        <!-- Вибір часу -->
+        <div class="time-slots">
+          <h5 class="time-period-title">Ранок</h5>
+          <div class="slots-grid">
+            <button class="time-btn">9:00</button>
+            <button class="time-btn">9:30</button>
+            <button class="time-btn">10:00</button>
+            <button class="time-btn disabled">10:30</button>
+            <button class="time-btn">11:00</button>
+          </div>
+
+          <h5 class="time-period-title">День</h5>
+          <div class="slots-grid">
+            <button class="time-btn">12:00</button>
+            <button class="time-btn">13:30</button>
+            <button class="time-btn">15:00</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ЕКРАН 4: ПІДТВЕРДЖЕННЯ ТА ВВЕДЕННЯ ДАНИХ -->
+      <div class="booking-body hidden" id="screen-confirm">
+        
+        <!-- Блок 1: Деталі запису -->
+        <div class="confirm-card">
+          <h3 class="confirm-card-title">Деталі запису</h3>
+          
+          <div class="summary-item">
+            <div class="summary-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="summary-text">
+              <strong>19 липня 2026</strong><br>
+              <span class="summary-subtext">11:30 — 12:30</span>
+            </div>
+          </div>
+
+          <div class="summary-item">
+            <div class="summary-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="summary-text">
+              <strong>Послуги (1)</strong><br>
+              <span class="summary-subtext">Контурна пластика губ</span>
+            </div>
+          </div>
+
+          <div class="summary-total">
+            <span>Всього</span>
+            <span class="summary-price">3 500 ₴</span>
+          </div>
+        </div>
+
+        <!-- Блок 2: Форма даних клієнта -->
+        <div class="confirm-card">
+          <h3 class="confirm-card-title">Ваші дані</h3>
+          
+          <form id="booking-form" class="booking-form">
+            <div class="form-group">
+              <label for="client-lastname">Прізвище *</label>
+              <input type="text" id="client-lastname" name="lastname" placeholder="Введіть прізвище" required>
+            </div>
+
+            <div class="form-group">
+              <label for="client-firstname">Ім'я *</label>
+              <input type="text" id="client-firstname" name="firstname" placeholder="Введіть ім'я" required>
+            </div>
+
+            <div class="form-group">
+              <label for="client-patronymic">По батькові</label>
+              <input type="text" id="client-patronymic" name="patronymic" placeholder="Введіть по батькові">
+            </div>
+
+            <div class="form-group">
+              <label for="client-phone">Телефон *</label>
+              <input type="tel" id="client-phone" name="phone" placeholder="+380" required>
+            </div>
+
+            <div class="form-group">
+              <label for="client-email">E-mail</label>
+              <input type="email" id="client-email" name="email" placeholder="Введіть e-mail">
+            </div>
+
+            <!-- Згода на обробку даних (опціонально) -->
+            <label class="agreement-wrapper">
+              <div class="checkbox-wrapper">
+                <input type="checkbox" class="custom-checkbox" id="client-agreement" required checked>
+                <span class="checkmark"></span>
+              </div>
+              <span class="agreement-text">Я даю згоду на обробку моїх персональних даних.</span>
+            </label>
+
+            <button type="submit" class="services-btn widget-bottom-btn" style="margin-top: 15px;">ЗАПИСАТИСЯ</button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Простий скрипт для перемикання екранів -->
+    <script>
+const screenMenu = document.getElementById('screen-menu');
+      const screenServices = document.getElementById('screen-services');
+      const screenTime = document.getElementById('screen-time');
+      const screenConfirm = document.getElementById('screen-confirm'); // Новий екран
+      
+      const title = document.getElementById('widget-title');
+      const subtitle = document.getElementById('widget-subtitle');
+      const btnBack = document.getElementById('btn-back');
+
+      // Форма та поля
+      const bookingForm = document.getElementById('booking-form');
+      const inputLastname = document.getElementById('client-lastname');
+      const inputFirstname = document.getElementById('client-firstname');
+      const inputPatronymic = document.getElementById('client-patronymic');
+      const inputPhone = document.getElementById('client-phone');
+      const inputEmail = document.getElementById('client-email');
+
+      // Завантажуємо збережені дані з LocalStorage при відкритті сторінки
+      window.addEventListener('DOMContentLoaded', () => {
+        const savedData = localStorage.getItem('oksana_booking_client');
+        if (savedData) {
+          const clientData = JSON.parse(savedData);
+          inputLastname.value = clientData.lastname || '';
+          inputFirstname.value = clientData.firstname || '';
+          inputPatronymic.value = clientData.patronymic || '';
+          inputPhone.value = clientData.phone || '';
+          inputEmail.value = clientData.email || '';
+        }
+      });
+
+      function showScreen(screenId, headerTitle) {
+        // Ховаємо всі екрани
+        screenMenu.classList.add('hidden');
+        screenServices.classList.add('hidden');
+        screenTime.classList.add('hidden');
+        screenConfirm.classList.add('hidden');
+
+        // Показуємо потрібний
+        document.getElementById(screenId).classList.remove('hidden');
+        title.textContent = headerTitle;
+
+        if(screenId === 'screen-menu') {
+          btnBack.href = "./index.html"; 
+          subtitle.style.display = 'block';
+        } else {
+          btnBack.href = "#"; 
+          subtitle.style.display = 'none';
+        }
+      }
+
+      // Навігація
+      document.getElementById('btn-select-services').addEventListener('click', () => {
+        showScreen('screen-services', 'Вибір послуг');
+      });
+
+      document.getElementById('btn-select-time').addEventListener('click', () => {
+        showScreen('screen-time', 'Вибір дати та часу');
+      });
+
+      // З екрану Часу переходимо на екран Підтвердження
+      document.getElementById('btn-confirm-time').addEventListener('click', () => {
+        showScreen('screen-confirm', 'Оформлення запису');
+      });
+      
+      // З екрану Послуг теж можна зробити перехід на час
+      document.getElementById('btn-confirm-services').addEventListener('click', () => {
+        showScreen('screen-time', 'Вибір дати та часу');
+      });
+
+      btnBack.addEventListener('click', (e) => {
+        if(btnBack.getAttribute('href') === '#') {
+          e.preventDefault();
+          showScreen('screen-menu', 'Оксана Шерегі | Косметолог');
+        }
+      });
+
+      // Обробка форми та збереження в LocalStorage
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Зупиняємо стандартну відправку форми
+
+        // Збираємо дані
+        const clientData = {
+          lastname: inputLastname.value.trim(),
+          firstname: inputFirstname.value.trim(),
+          patronymic: inputPatronymic.value.trim(),
+          phone: inputPhone.value.trim(),
+          email: inputEmail.value.trim()
+        };
+
+        // Зберігаємо в LocalStorage
+        localStorage.setItem('oksana_booking_client', JSON.stringify(clientData));
+
+        // Тут ти можеш додати код для відправки в Telegram-бота або на пошту
+        console.log("Дані збережено та готові до відправки:", clientData);
+        alert("Супер! Ваші дані збережено. (Тут буде логіка відправки запису)");
+        
+        // Повертаємо на головну після успіху
+        window.location.href = "./index.html";
+      });
+    </script>
+  </body>
+</html>

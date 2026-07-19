@@ -1,0 +1,655 @@
+/* ==========================================================================
+   Стилі для сторінки онлайн-запису
+   ========================================================================== */
+
+.booking-page {
+  background: #f5f5f5; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.booking-widget {
+  background: #ffffff;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 8px; 
+  box-shadow: 0 10px 40px rgba(38, 69, 102, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh; /* Щоб віджет не був вищим за екран */
+}
+
+.booking-header {
+  display: flex;
+  align-items: center;
+  padding: 30px 40px;
+  border-bottom: 1px solid rgba(38, 69, 102, 0.1);
+  flex-shrink: 0;
+}
+
+.back-btn {
+  color: #264566;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  color: #d9ab83;
+}
+
+.booking-title-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-main-title {
+  color: #264566;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.booking-address {
+  color: #264566;
+  opacity: 0.6;
+  font-size: 14px;
+  margin: 0;
+}
+
+.booking-body {
+  padding: 20px 40px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto; /* Дозволяє скролити вміст всередині віджета */
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- ГОЛОВНЕ МЕНЮ ВІДЖЕТА --- */
+.booking-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  background: #fff;
+  border: 1px solid rgba(38, 69, 102, 0.2);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+}
+
+.booking-option:hover {
+  border-color: #d9ab83;
+  box-shadow: 0 5px 15px rgba(38, 69, 102, 0.05);
+  transform: translateX(5px);
+}
+
+.booking-option-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.booking-icon {
+  color: #264566;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.booking-option:hover .booking-icon {
+  background: #d9ab83;
+  color: #fff;
+}
+
+.booking-option-text {
+  color: #264566;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.booking-arrow {
+  color: #264566;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.booking-option:hover .booking-arrow {
+  opacity: 1;
+  color: #d9ab83;
+}
+
+/* --- ВИБІР ПОСЛУГ --- */
+.widget-tabs {
+  margin-bottom: 20px;
+  padding-bottom: 0;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(38, 69, 102, 0.1);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.service-list-item:hover {
+  background: #fff8fb;
+}
+
+.service-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 80%;
+}
+
+.service-list-title {
+  color: #264566;
+  font-size: 16px;
+  margin: 0;
+}
+
+.service-list-desc {
+  color: #264566;
+  opacity: 0.7;
+  font-size: 13px;
+  margin: 0;
+}
+
+.service-list-time {
+  color: #d9ab83;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Кастомний чекбокс */
+.checkbox-wrapper {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.custom-checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  border: 1px solid rgba(38, 69, 102, 0.3);
+  border-radius: 4px;
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+.service-list-item:hover .custom-checkbox ~ .checkmark {
+  border-color: #d9ab83;
+}
+
+.custom-checkbox:checked ~ .checkmark {
+  background-color: #d9ab83;
+  border-color: #d9ab83;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid #1c344e;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox:checked ~ .checkmark:after {
+  display: block;
+}
+
+.widget-bottom-btn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* --- ВИБІР ЧАСУ --- */
+.calendar-wrapper {
+  border: 1px solid rgba(38, 69, 102, 0.1);
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-month {
+  color: #264566;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.calendar-arrows button {
+  font-size: 18px;
+  color: #264566;
+  padding: 0 10px;
+  opacity: 0.6;
+}
+
+.calendar-arrows button:hover {
+  opacity: 1;
+  color: #d9ab83;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.day-name {
+  color: #264566;
+  opacity: 0.5;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.day {
+  color: #264566;
+  font-size: 14px;
+  padding: 8px 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.day:hover:not(.disabled) {
+  background: #fff8fb;
+  color: #d9ab83;
+}
+
+.day.active {
+  background: #264566;
+  color: #fff;
+}
+
+.day.disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.time-period-title {
+  color: #264566;
+  opacity: 0.6;
+  font-size: 14px;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.time-btn {
+  background: #f5f5f5;
+  border: 1px solid transparent;
+  color: #264566;
+  padding: 12px 0;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.time-btn:hover:not(.disabled) {
+  border-color: #d9ab83;
+  color: #d9ab83;
+}
+
+.time-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+
+/* --- АДАПТИВНІСТЬ --- */
+@media (max-width: 600px) {
+  .booking-widget {
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+    max-height: none;
+  }
+  
+  .booking-page {
+    padding: 0;
+    align-items: flex-start;
+  }
+  
+  .booking-header {
+    padding: 25px 20px;
+  }
+  
+  .booking-body {
+    padding: 20px;
+  }
+  
+  .slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+
+
+/* --- ВИБІР ПОСЛУГ (В СТИЛІ ОСНОВНОГО САЙТУ) --- */
+.widget-tabs {
+  display: flex;
+  gap: 30px;
+  border-bottom: 2px solid rgba(38, 69, 102, 0.2);
+  margin-bottom: 25px;
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0;
+}
+
+.widget-services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.widget-service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(38, 69, 102, 0.3);
+  padding: 20px 25px;
+  background: #fff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.widget-service-card:hover {
+  border-color: #d9ab83;
+  box-shadow: 0 5px 15px rgba(38, 69, 102, 0.05);
+}
+
+/* Якщо чекбокс натиснуто, рамка стає активною */
+.widget-service-card:has(.custom-checkbox:checked) {
+  border-color: #d9ab83;
+  background: #fff8fb;
+}
+
+.service-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-name {
+  color: #264566;
+  font-size: 16px;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.service-duration {
+  color: #264566;
+  opacity: 0.6;
+  font-size: 13px;
+}
+
+.widget-service-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.service-price {
+  color: #264566;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Кастомний чекбокс */
+.checkbox-wrapper {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.custom-checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  border: 1px solid rgba(38, 69, 102, 0.3);
+  border-radius: 4px;
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+.widget-service-card:hover .custom-checkbox ~ .checkmark {
+  border-color: #d9ab83;
+}
+
+.custom-checkbox:checked ~ .checkmark {
+  background-color: #d9ab83;
+  border-color: #d9ab83;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid #1c344e;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox:checked ~ .checkmark:after {
+  display: block;
+}
+
+.widget-bottom-btn {
+  margin-top: 25px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .widget-service-card {
+    padding: 15px;
+  }
+  
+  .widget-service-right {
+    gap: 15px;
+  }
+  
+  .service-name {
+    font-size: 15px;
+  }
+  
+  .service-price {
+    font-size: 15px;
+  }
+}
+
+
+
+/* --- ЕКРАН ПІДТВЕРДЖЕННЯ ТА ДАНИХ --- */
+.confirm-card {
+  background: #fff;
+  border: 1px solid rgba(38, 69, 102, 0.15);
+  border-radius: 8px; /* Округлі картки як в Altegio */
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.confirm-card-title {
+  color: #264566;
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(38, 69, 102, 0.1);
+}
+
+.summary-icon {
+  color: #d9ab83; /* Золотий акцент */
+  background: rgba(217, 171, 131, 0.1);
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-text {
+  color: #264566;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.summary-subtext {
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #264566;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.summary-price {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Форма вводу */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #264566;
+  opacity: 0.8;
+  margin-left: 2px;
+}
+
+.form-group input {
+  font-family: "Alethia Next", sans-serif;
+  font-size: 15px;
+  color: #264566;
+  padding: 14px 15px;
+  border: 1px solid rgba(38, 69, 102, 0.2);
+  border-radius: 4px;
+  background: #fdfdfd;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #d9ab83;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(217, 171, 131, 0.15);
+}
+
+.form-group input::placeholder {
+  color: rgba(38, 69, 102, 0.4);
+}
+
+.agreement-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.agreement-text {
+  font-size: 12px;
+  color: #264566;
+  opacity: 0.7;
+  line-height: 1.4;
+}
